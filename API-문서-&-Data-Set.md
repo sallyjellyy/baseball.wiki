@@ -67,7 +67,7 @@ API Prefix: `/baseball`
 {
     "home_team" : {
         "id" : 1,
-        "members" : [
+        "players" : [
             {
             	"id" : 1,
                 "name" : "m1",
@@ -90,7 +90,7 @@ API Prefix: `/baseball`
     },
     "away_team" : {
         "id" : 1,
-        "members" : [
+        "players" : [
             {
             	"id" : 3,
                 "name" : "m1",
