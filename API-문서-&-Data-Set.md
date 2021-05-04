@@ -22,7 +22,7 @@ API Prefix: `/baseball`
             "id" : 1,
             "home_team" : {
               	"name" : "captain"
-            }
+            },
             "away_team" : {
               	"name" : "marvel"
             }
@@ -31,7 +31,7 @@ API Prefix: `/baseball`
             "id" : 2,
             "home_team" : {
               	"name" : "twins"
-            }
+            },
             "away_team" : {
               	"name" : "tigers"
             }
@@ -40,7 +40,7 @@ API Prefix: `/baseball`
             "id" : 3,
             "home_team" : {
               	"name" : "rockets"
-            }
+            },
             "away_team" : {
               	"name" : "dodgers"
             }
