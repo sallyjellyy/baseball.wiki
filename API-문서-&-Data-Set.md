@@ -6,13 +6,15 @@ API Prefix: `/baseball`
 | ---- | ---- |
 |GET `/games`|게임 불러오기|
 |GET `/games/{gameId}`|입장가능한 게임인지 정보 불러오기|
-|GET `/play/?`|선수명단 팝업|
-|PUT `/play/?`|타자 교체 시점에서 타율 업데이트|
+|GET `/play/{gameId}/players`(미정)|선수명단 팝업|
+|PUT `/play/{gameId}/{playerId}`(미정)|타자 교체 시점에서 타율 업데이트|
 |POST `/team`|팀, 선수 명단 등록|
 
 # Data Set
 
 - GET `/games`
+
+  전체 게임 불러오기
 ```
 {
     "games" : [
@@ -48,6 +50,8 @@ API Prefix: `/baseball`
 ```
 
 - GET `/games/{gameId}`
+
+  입장가능한 게임인지 정보 불러오기
 ```
 {
     "id" : 1,
@@ -56,7 +60,9 @@ API Prefix: `/baseball`
 }
 ```
 
-- GET `/?`
+- GET `/play/{gameId}/players`(미정)
+
+  선수명단 팝업
 ```
 {
     "home_team" : {
