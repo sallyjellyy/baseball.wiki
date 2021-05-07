@@ -17,34 +17,19 @@ API Prefix: `/baseball`
   전체 게임 불러오기
 ```
 {
-    "games" : [
-        {
-            "id" : 1,
-            "home_team" : {
-              	"name" : "captain"
-            },
-            "away_team" : {
-              	"name" : "marvel"
-            }
-        },
-        {
-            "id" : 2,
-            "home_team" : {
-              	"name" : "twins"
-            },
-            "away_team" : {
-              	"name" : "tigers"
-            }
-        },
-        {
-            "id" : 3,
-            "home_team" : {
-              	"name" : "rockets"
-            },
-            "away_team" : {
-              	"name" : "dodgers"
-            }
-        }
+    "games" : [{
+	"gameId": 1,
+	"homeTeamName": "Captain",
+	"awayTeamName": "Marvel"
+}, {
+	"gameId": 2,
+	"homeTeamName": "Tigers",
+	"awayTeamName": "Giants"
+}, {
+	"gameId": 3,
+	"homeTeamName": "team5",
+	"awayTeamName": "team6"
+}]
     ]
 }
 ```
