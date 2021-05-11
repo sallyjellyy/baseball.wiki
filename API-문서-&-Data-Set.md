@@ -5,7 +5,7 @@ API Prefix: `/baseball`
 | URL | 기능 |
 | ---- | ---- |
 |GET `/games`|게임 불러오기|
-|GET `/games/{gameId}`|입장가능한 게임인지 정보 불러오기|
+|GET `/games/{teamId}`|입장가능한 팀인지 정보 불러오기|
 |GET `/play/{gameId}/players`(미정)|선수명단 팝업|
 |PUT `/play/{gameId}/{playerId}`(미정)|타자 교체 시점에서 타율 업데이트|
 |POST `/team`|팀, 선수 명단 등록|
@@ -35,65 +35,122 @@ API Prefix: `/baseball`
 
 - GET `/games/{gameId}`
 
-  입장가능한 게임인지 정보 불러오기
+  입장가능한 게임일 때 정보 불러오기(불가능한 게임이라면 400 에러와 함께 메세지를 띄운다)
 ```
 {
-    "id" : 1,
-    "home_team_status" : false,
-    "away_team_status" : true
+	"teamId": 1,
+	"teamName": "Captain",
+        "isHome" : true | false,
+	"players": [{
+		"id": 1,
+		"name": "p1",
+		"plateAppearance": 0,
+		"hit": 0,
+		"out": 0,
+		"average": 0.0,
+		"battingOrder": 1,
+		"backNumber": 1,
+		"pitcher": true
+	}, {
+		"id": 2,
+		"name": "p2",
+		"plateAppearance": 0,
+		"hit": 0,
+		"out": 0,
+		"average": 0.0,
+		"battingOrder": 2,
+		"backNumber": 2,
+		"pitcher": false
+	}, {
+		"id": 3,
+		"name": "p3",
+		"plateAppearance": 0,
+		"hit": 0,
+		"out": 0,
+		"average": 0.0,
+		"battingOrder": 3,
+		"backNumber": 3,
+		"pitcher": false
+	}]
 }
 ```
 
-- GET `/play/{gameId}/players`(미정)
+- GET `/play/{gameId}/players`
 
   선수명단 팝업
 ```
 {
-    "home_team" : {
-        "id" : 1,
-        "players" : [
-            {
-            	"id" : 1,
-                "name" : "m1",
-                "at_home" : 1,
-                "hit" : 1,
-                "out" : 0,
-                "average" : 1.000,
-                "batting_order" : 1
-            },
-            {
-            	"id" : 2,
-                "name" : "m2",
-                "at_home" : 1,
-                "hit" : 1,
-                "out" : 0,
-                "average" : 1.000,
-                "batting_order" : 2
-            }
-        ]
-    },
-    "away_team" : {
-        "id" : 1,
-        "players" : [
-            {
-            	"id" : 3,
-                "name" : "m1",
-                "at_home" : 1,
-                "hit" : 1,
-                "out" : 0,
-                "average" : 1.000,
-                "batting_order" : 1
-            },
-            {
-		"id" : 4,
-                "name" : "m2",
-                "at_home" : 1,
-                "hit" : 1,
-                "out" : 0,
-                "average" : 1.000,
-                "batting_order" : 2
-            }
-        ]
-    }
+	"userTeam": {
+		"id": 1,
+		"teamName": "Captain",
+		"isHome" : true | false,
+		"players": [{
+			"id": 1,
+			"name": "p1",
+			"plateAppearance": 0,
+			"hit": 0,
+			"out": 0,
+			"average": 0.0,
+			"battingOrder": 1,
+			"backNumber": 1,
+			"pitcher": true
+		}, {
+			"id": 2,
+			"name": "p2",
+			"plateAppearance": 0,
+			"hit": 0,
+			"out": 0,
+			"average": 0.0,
+			"battingOrder": 2,
+			"backNumber": 2,
+			"pitcher": false
+		}, {
+			"id": 3,
+			"name": "p3",
+			"plateAppearance": 0,
+			"hit": 0,
+			"out": 0,
+			"average": 0.0,
+			"battingOrder": 3,
+			"backNumber": 3,
+			"pitcher": false
+		}]
+	},
+	"counterTeam": {
+		"id": 2,
+		"teamName": "Marvel",
+		"isHome" : true | false,
+		"players": [{
+			"id": 4,
+			"name": "p4",
+			"plateAppearance": 0,
+			"hit": 0,
+			"out": 0,
+			"average": 0.0,
+			"battingOrder": 4,
+			"backNumber": 4,
+			"pitcher": false
+		}, {
+			"id": 5,
+			"name": "p5",
+			"plateAppearance": 0,
+			"hit": 0,
+			"out": 0,
+			"average": 0.0,
+			"battingOrder": 5,
+			"backNumber": 5,
+			"pitcher": false
+		}, {
+			"id": 6,
+			"name": "p6",
+			"plateAppearance": 0,
+			"hit": 0,
+			"out": 0,
+			"average": 0.0,
+			"battingOrder": 6,
+			"backNumber": 6,
+			"pitcher": false
+		}]
+	}
 }
 ```
