@@ -6,9 +6,10 @@ API Prefix: `/baseball`
 | ---- | ---- |
 |GET `/games`|게임 불러오기|
 |GET `/games/{teamId}`|입장가능한 팀인지 정보 불러오기|
-|GET `/play/{gameId}/players`|선수명단 팝업|
+|GET `/play/{gameId}/players`|선수명단 불러오기|
 |PUT `/play/{gameId}/{playerId}`|타자 교체 시점에서 타율 업데이트|
 |POST `/team`|팀, 선수 명단 등록|
+|GET `/play/{gameId}/score`|스코어 불러오기|
 |PATCH `/play/{playerId}/record`|선수 기록 업데이트|
 |POST `/play/{teamId}/score`|이닝별 팀 스코어 등록|
 
@@ -79,7 +80,7 @@ API Prefix: `/baseball`
 
 - GET `/play/{gameId}/players`
 
-  선수명단 팝업
+  선수명단 불러오기
 ```
 {
 	"userTeam": {
@@ -157,14 +158,38 @@ API Prefix: `/baseball`
 }
 ```
 
-- PATCH `/play/{playerId}/record`
+- GET `/play/{gameId}/score`
 
-  선수 기록 업데이트
+  스코어 불러오기
 ```
-{
-	"plateAppearance" : 2,
-	"out" : 1,
-	"hit" : 1,
+ {
+	"gameId" : 1,
+	"awayTeam" : {
+		"teamId" : 1,
+		"teamName" : "어쩌구",
+		"userSelected" : true | false,
+		"scores" : [
+			{
+				"inning" : 1,
+				"score" : 2
+			}, 
+			{
+				"inning" : 2,
+				"score" : 1
+			}
+		]
+	},
+	"homeTeam" : {
+		"teamId" : 1,
+		"teamName" : "저쩌구",
+		"userSelected" : true | false,
+		"scores" : [
+			{
+				"inning" : 1,
+				"score" : 0
+			}
+		]
+	}
 }
 ```
 
@@ -175,5 +200,16 @@ API Prefix: `/baseball`
 {
 	"inning" : 1,
 	"score" : 2
+}
+```
+
+- PATCH `/play/{playerId}/record`
+
+  선수 기록 업데이트
+```
+{
+	"plateAppearance" : 2,
+	"out" : 1,
+	"hit" : 1,
 }
 ```
