@@ -6,9 +6,11 @@ API Prefix: `/baseball`
 | ---- | ---- |
 |GET `/games`|게임 불러오기|
 |GET `/games/{teamId}`|입장가능한 팀인지 정보 불러오기|
-|GET `/play/{gameId}/players`(미정)|선수명단 팝업|
-|PUT `/play/{gameId}/{playerId}`(미정)|타자 교체 시점에서 타율 업데이트|
+|GET `/play/{gameId}/players`|선수명단 팝업|
+|PUT `/play/{gameId}/{playerId}`|타자 교체 시점에서 타율 업데이트|
 |POST `/team`|팀, 선수 명단 등록|
+|PATCH `/play/{playerId}/record`|선수 기록 업데이트|
+|POST `/play/{teamId}/score`|이닝별 팀 스코어 등록|
 
 # Data Set
 
@@ -152,5 +154,26 @@ API Prefix: `/baseball`
 			"pitcher": false
 		}]
 	}
+}
+```
+
+- PATCH `/play/{playerId}/record`
+
+  선수 기록 업데이트
+```
+{
+	"plateAppearance" : 2,
+	"out" : 1,
+	"hit" : 1,
+}
+```
+
+- POST `/play/{teamId}/score`
+
+  이닝별 팀 스코어 등록
+```
+{
+	"inning" : 1,
+	"score" : 2
 }
 ```
