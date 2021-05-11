@@ -207,13 +207,14 @@ API Prefix: `/baseball`
 }
 ```
 
-- PATCH `/play/{playerId}/record`
+- PATCH `/play/{teamId}/record`
 
   선수 기록 업데이트
 ```
 {
+        "playerId" : 1,
 	"plateAppearance" : 2,
 	"out" : 1,
-	"hit" : 1,
+	"hit" : 1
 }
 ```
