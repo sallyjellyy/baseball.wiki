@@ -40,7 +40,7 @@ API Prefix: `/baseball`
 }]
 ```
 
-- GET `/games/{gameId}`
+- GET `/games/{teamId}`
 
   입장가능한 게임일 때 정보 불러오기(불가능한 게임이라면 400 에러와 함께 메세지를 띄운다)
 ```
