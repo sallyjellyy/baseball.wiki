@@ -5,7 +5,8 @@
 
 #### 어려움을 느꼇던 상태관리에 대한 질문
 **Component내 PITCH 버튼을 눌렀을 때 변경한 상태를 다른 Component에서 사용하기가 어렵다**
-이미 리렌더링이 되버린 후에 버튼을 누른 상황(playPitch)이 진행해버려서 LogList에서 log출력 시 전상태가 로딩되었습니다. (useEffect로 작성한 상태만 다른 component로 전달이 됨 )  
+이미 리렌더링이 되버린 후에 버튼을 누른 상황(playPitch)이 진행해버려서  
+LogList에서 log출력 시 전상태가 로딩되었습니다. (useEffect로 작성한 상태만 다른 component로 전달이 됨 )  
 
 구조 설계 자체가 아예 잘못되었는지, 또 어떤 구조로 개선이 가능할 지 궁금합니다.
 
