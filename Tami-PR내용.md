@@ -4,7 +4,7 @@
 [Stadium.jsx](https://github.com/min27604/baseball/blob/deploy/FE/react-baseball/src/components/playScreen/Stadium.jsx) [LogList.js](https://github.com/min27604/baseball/blob/deploy/FE/react-baseball/src/components/playScreen/LogList.jsx) 
 
 #### 어려움을 느꼇던 상태관리에 대한 질문
-**Component내 PITCH 버튼을 눌렀을 때 변경한 상태를 다른 Component에서 사용하기가 어렵다**
+**Component내 PITCH 버튼을 눌렀을 때 변경한 상태를 다른 Component에서 사용하기가 어려웠습니다**
 이미 리렌더링이 되버린 후에 버튼을 누른 상황(playPitch)이 진행해버려서  
 LogList에서 log출력 시 전상태가 로딩되었습니다. (useEffect로 작성한 상태만 다른 component로 전달이 됨 )  
 
